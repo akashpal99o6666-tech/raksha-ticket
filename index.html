@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10243b">
+  <meta name="description" content="RAKSHA-TICKET ticket authenticity demonstration app">
+  <title>RAKSHA-TICKET</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brandmark">R</div>
+    <div class="brand">
+      <strong>RAKSHA-TICKET</strong>
+      <span>Rail ticket authenticity demo</span>
+    </div>
+    <span class="demo-pill">DEMO</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">TICKET TRUST • QUICK CHECK</div>
+      <h1>Verify before you travel.</h1>
+      <p>Create a demo ticket, scan its QR code, and check whether it has already been used on this device.</p>
+      <div class="hero-stats">
+        <div><b id="ticketCount">0</b><span>Tickets created</span></div>
+        <div><b id="scanCount">0</b><span>Checks recorded</span></div>
+        <div><b id="usedCount">0</b><span>Marked used</span></div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab active" data-view="create">Create ticket</button>
+      <button class="tab" data-view="verify">Verify ticket</button>
+      <button class="tab" data-view="history">History</button>
+    </nav>
+
+    <section id="createView" class="view">
+      <div class="section-head"><div><span class="eyebrow">ISSUE A DEMO PASS</span><h2>New ticket</h2></div><span class="step">01 / 03</span></div>
+      <form id="ticketForm" class="panel">
+        <label>Passenger name<input id="passenger" maxlength="60" autocomplete="name" placeholder="Enter passenger name" required></label>
+        <div class="two">
+          <label>From station<input id="fromStation" maxlength="60" placeholder="e.g. New Delhi" required></label>
+          <label>To station<input id="toStation" maxlength="60" placeholder="e.g. Jaipur" required></label>
+        </div>
+        <div class="two">
+          <label>Journey date<input id="journeyDate" type="date" required></label>
+          <label>Train number<input id="trainNo" inputmode="numeric" maxlength="8" placeholder="e.g. 12958" required></label>
+        </div>
+        <div class="two">
+          <label>Class<select id="travelClass"><option>General</option><option>Sleeper</option><option>AC 3 Tier</option><option>AC 2 Tier</option><option>AC First Class</option><option>Chair Car</option></select></label>
+          <label>Seat / coach (optional)<input id="seat" maxlength="20" placeholder="e.g. S4-32"></label>
+        </div>
+        <button class="primary full" type="submit">Generate signed demo ticket</button>
+        <p class="hint">This creates a local demonstration record. It is not an Indian Railways ticket or booking.</p>
+      </form>
+      <div id="ticketResult" class="panel result hidden">
+        <div class="result-head"><div><span class="eyebrow">DEMO TICKET CREATED</span><h3 id="resultId"></h3></div><span class="status valid">SIGNED</span></div>
+        <div id="qrcode" class="qr"></div>
+        <div id="ticketDetails" class="ticket-details"></div>
+        <button id="goVerify" class="secondary full" type="button">Go to verification</button>
+      </div>
+    </section>
+
+    <section id="verifyView" class="view hidden">
+      <div class="section-head"><div><span class="eyebrow">AUTHENTICITY CHECK</span><h2>Verify a ticket</h2></div><span class="step">02 / 03</span></div>
+      <div class="panel">
+        <p class="panel-intro">Scan a RAKSHA-TICKET demo QR code or paste its ticket payload below.</p>
+        <div class="camera-box">
+          <video id="camera" playsinline muted></video>
+          <div id="cameraPlaceholder"><div class="scan-icon">▦</div><b>Camera scanner</b><span>Allow camera access to scan a QR code.</span></div>
+        </div>
+        <div class="button-row">
+          <button id="startScan" class="primary" type="button">Start camera</button>
+          <button id="stopScan" class="secondary" type="button" disabled>Stop</button>
+        </div>
+        <label>Or paste ticket QR text<textarea id="payloadInput" rows="4" placeholder="Paste the RAKSHA-TICKET payload here"></textarea></label>
+        <button id="verifyBtn" class="primary full" type="button">Verify ticket</button>
+        <div id="verifyResult" class="verify-result hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="historyView" class="view hidden">
+      <div class="section-head"><div><span class="eyebrow">LOCAL ACTIVITY</span><h2>Ticket history</h2></div><span class="step">03 / 03</span></div>
+      <div class="panel">
+        <div class="history-actions"><p class="panel-intro">Records stored on this device only.</p><button id="exportCsv" class="secondary small" type="button">Export CSV</button></div>
+        <div id="historyList" class="history-list"></div>
+        <button id="clearHistory" class="text-button" type="button">Clear local history</button>
+      </div>
+    </section>
+
+    <section class="notice">
+      <b>Important prototype notice</b>
+      <p>RAKSHA-TICKET is an independent demonstration. It does not issue, validate, reserve, or replace official railway tickets. Its signing key and duplicate-use records are local to this device, so this demo cannot detect reuse across different phones. Real deployment requires an authorized railway integration, secure server-side signing, staff authentication, and a shared database.</p>
+    </section>
+    <footer>RAKSHA-TICKET • Prototype v1.0</footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

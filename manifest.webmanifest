@@ -1,0 +1,9 @@
+{
+  "name": "RAKSHA-TICKET",
+  "short_name": "RAKSHA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#081321",
+  "theme_color": "#10243b",
+  "description": "Rail ticket authenticity demonstration app"
+}
